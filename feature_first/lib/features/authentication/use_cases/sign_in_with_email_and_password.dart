@@ -29,7 +29,8 @@ class SignInWithEmailAndPassword {
     } on FirebaseAuthException catch (e) {
       logger.shout(e);
 
-      if (e.code == AuthErrorCode.invalidEmail.value ||
+      if (e.code == AuthErrorCode.invalidCredential.value ||
+          e.code == AuthErrorCode.invalidEmail.value ||
           e.code == AuthErrorCode.wrongPassword.value ||
           e.code == AuthErrorCode.userDisabled.value ||
           e.code == AuthErrorCode.userNotFound.value) {

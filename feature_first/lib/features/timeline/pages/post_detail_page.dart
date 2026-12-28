@@ -11,9 +11,11 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../../core/custom_hooks/use_effect_once.dart';
 import '../../../core/extensions/context_extension.dart';
+import '../../../core/extensions/exception_extension.dart';
 import '../../../core/extensions/selectable_linkify_extension.dart';
 import '../../../core/extensions/share_extension.dart';
 import '../../../core/utils/clipboard.dart';
+import '../../../core/utils/logger.dart';
 import '../../../core/widgets/images/image_viewer.dart';
 import '../../../core/widgets/images/thumbnail.dart';
 import '../enum/menu_result_type.dart';
@@ -73,11 +75,18 @@ class PostDetailPage extends HookConsumerWidget {
 
     useEffectOnce(() {
       Future.microtask(() async {
-        final value = await ref.read(provider.future);
-        if (context.mounted && value == null) {
-          await showOkAlertDialog(context: context, title: '投稿が削除されています');
+        try {
+          final value = await ref.read(provider.future);
+          if (context.mounted && value == null) {
+            await showOkAlertDialog(context: context, title: '投稿が削除されています');
+            if (context.mounted) {
+              context.pop();
+            }
+          }
+        } on Exception catch (e) {
+          logger.shout(e);
           if (context.mounted) {
-            context.pop();
+            await showOkAlertDialog(context: context, title: e.errorMessage);
           }
         }
       });

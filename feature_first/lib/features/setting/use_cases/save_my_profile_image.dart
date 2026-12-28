@@ -32,7 +32,7 @@ class SaveMyProfileImage {
     /// 画像をCloudStorageへ保存
     final filename = UuidGenerator.create();
     final imagePath = Developer.imagePath(userId, filename);
-    const mimeType = MimeType.applicationOctetStream;
+    const mimeType = MimeType.imageJpeg;
     final imageUrl = await _ref
         .read(firebaseStorageRepositoryProvider)
         .save(file, path: imagePath, mimeType: mimeType);

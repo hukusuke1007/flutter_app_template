@@ -128,7 +128,7 @@ final class FetchTimelineProvider
   FetchTimeline create() => FetchTimeline();
 }
 
-String _$fetchTimelineHash() => r'3e99741b4dff55efb11af95797cd180ebc46514a';
+String _$fetchTimelineHash() => r'24f79ebce45cdc545341b554d2c9524b90a4c47e';
 
 /// タイムラインを取得
 

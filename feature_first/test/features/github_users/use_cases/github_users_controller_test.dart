@@ -179,5 +179,32 @@ void main() {
         ); // 破棄されたことを確認
       },
     );
+
+    test('ページング取得に失敗した場合、取得済みのリストを保持したまま例外になること', () async {
+      when(
+        mockGithubApiRepository.fetchUsers(since: 0, perPage: 20),
+      ).thenAnswer(
+        (_) async => const [User(login: 'User 1', id: 1, url: 'https://a')],
+      );
+      when(
+        mockGithubApiRepository.fetchUsers(since: 1, perPage: 20),
+      ).thenThrow(AppException.error('error'));
+      final container = ProviderContainer.test(
+        overrides: [
+          githubApiRepositoryProvider.overrideWithValue(
+            mockGithubApiRepository,
+          ),
+        ],
+      );
+      final sub = container.listen(githubUsersControllerProvider, (_, _) {});
+      await container.read(githubUsersControllerProvider.future);
+
+      await expectLater(
+        container.read(githubUsersControllerProvider.notifier).onFetchMore(),
+        throwsA(isA<AppException>()),
+      );
+      expect(sub.read().hasError, isFalse);
+      expect(sub.read().value?.length, 1);
+    });
   });
 }

@@ -13,7 +13,7 @@ import 'transition_observer.dart';
 final routerProvider = Provider<GoRouter>((ref) {
   final navigatorKey = ref.watch(navigatorKeyProvider);
   final transitionObserver = ref.watch(transitionObserverProvider);
-  return GoRouter(
+  final router = GoRouter(
     navigatorKey: navigatorKey,
     initialLocation: StartUpPage.pagePath,
     debugLogDiagnostics: kDebugMode,
@@ -162,4 +162,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       return const ErrorPage();
     },
   );
+  ref.onDispose(router.dispose);
+  return router;
 });

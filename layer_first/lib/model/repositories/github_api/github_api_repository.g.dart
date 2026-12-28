@@ -55,4 +55,4 @@ final class GithubApiRepositoryProvider
 }
 
 String _$githubApiRepositoryHash() =>
-    r'f9ccea515e069766f8bee98d9c9bfa757bd6cb9e';
+    r'caa6e03b453cf9112d2aa0113bbc99c0abe56305';

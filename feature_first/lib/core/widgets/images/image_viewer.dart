@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dismissible_page/dismissible_page.dart';
 import 'package:extended_image/extended_image.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,7 +36,7 @@ class ImageViewer extends HookConsumerWidget {
       initialPage: initialPage,
       heroTag: heroTag,
     ),
-    rootNavigator: true,
+    rootNavigator: rootNavigator,
   );
 
   final List<String> urls;
@@ -59,9 +60,10 @@ class ImageViewer extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selectedIndex = useState(initialPage);
-    final controller = useState(
-      ExtendedPageController(initialPage: initialPage),
+    final controller = useMemoized(
+      () => ExtendedPageController(initialPage: initialPage),
     );
+    useEffect(() => controller.dispose, [controller]);
 
     Widget extendedImageSlidePage() {
       return ExtendedImageSlidePage(
@@ -69,7 +71,6 @@ class ImageViewer extends HookConsumerWidget {
         slideAxis: SlideAxis.both,
         // ignore: avoid_redundant_argument_values
         slideType: SlideType.onlyImage,
-        onSlidingPage: print,
         slidePageBackgroundHandler: (Offset offset, Size size) {
           final opacity =
               offset.distance /
@@ -116,7 +117,7 @@ class ImageViewer extends HookConsumerWidget {
           onPageChanged: (int index) {
             selectedIndex.value = index;
           },
-          controller: controller.value,
+          controller: controller,
           // ignore: avoid_redundant_argument_values
           scrollDirection: Axis.horizontal,
         ),
@@ -148,13 +149,10 @@ class ImageViewer extends HookConsumerWidget {
                       ).getNetworkImageData();
                       return data;
                     } else if (isAsset) {
-                      return ExtendedAssetImageProvider(
-                        assetNames[index],
-                      ).rawImageData;
+                      final data = await rootBundle.load(assetNames[index]);
+                      return Uint8List.sublistView(data);
                     } else if (isFile) {
-                      return ExtendedFileImageProvider(
-                        files[index],
-                      ).rawImageData;
+                      return await files[index].readAsBytes();
                     }
                     return null;
                   });

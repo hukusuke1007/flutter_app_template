@@ -207,7 +207,7 @@ class EditPostPage extends HookConsumerWidget {
                         try {
                           context.hideKeyboard();
                           showIndicator(context);
-                          if (isUpdatePost && post != null) {
+                          if (isUpdatePost) {
                             /// 投稿内容を更新する
                             await ref
                                 .read(provider.notifier)

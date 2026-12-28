@@ -76,6 +76,9 @@ class FetchTimeline extends _$FetchTimeline {
       return;
     }
     final data = await repository.fetchMore();
+    if (!ref.mounted) {
+      return;
+    }
     final list = await future;
     state = AsyncData([
       ...list,

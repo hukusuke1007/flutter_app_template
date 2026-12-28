@@ -22,13 +22,13 @@ class SendPasswordResetEmail {
     } on FirebaseAuthException catch (e) {
       logger.shout(e);
 
-      if (e.code == AuthErrorCode.authInvalidEmail.value ||
-          e.code == AuthErrorCode.authMissingAndroidPkgName.value ||
-          e.code == AuthErrorCode.authMissingContinueUri.value ||
-          e.code == AuthErrorCode.authMissingIosBundleId.value ||
-          e.code == AuthErrorCode.authInvalidContinueUri.value ||
-          e.code == AuthErrorCode.authUnauthorizedContinueUri.value ||
-          e.code == AuthErrorCode.authUserNotFound.value) {
+      if (e.code == AuthErrorCode.invalidEmail.value ||
+          e.code == AuthErrorCode.missingAndroidPkgName.value ||
+          e.code == AuthErrorCode.missingContinueUri.value ||
+          e.code == AuthErrorCode.missingIosBundleId.value ||
+          e.code == AuthErrorCode.invalidContinueUri.value ||
+          e.code == AuthErrorCode.unauthorizedContinueUri.value ||
+          e.code == AuthErrorCode.userNotFound.value) {
         throw AppException(title: 'エラーが発生しました');
       } else {
         throw AppException(title: '不明なエラーです ${e.message}');

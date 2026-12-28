@@ -141,5 +141,33 @@ void main() {
         fail('failed');
       }
     });
+
+    test('メールアドレスもしくはパスワードが間違っている場合、専用のエラーメッセージになること', () async {
+      /// メール列挙保護が有効なプロジェクトでは、wrong-passwordやuser-not-foundの代わりに返却される
+      when(
+        mockFirebaseAuthRepository.signInWithEmailAndPassword(email, password),
+      ).thenThrow(FirebaseAuthException(code: 'invalid-credential'));
+      final container = ProviderContainer.test(
+        overrides: [
+          firebaseAuthRepositoryProvider.overrideWithValue(
+            mockFirebaseAuthRepository,
+          ),
+        ],
+      );
+
+      await expectLater(
+        container.read(signInWithEmailAndPasswordProvider)(
+          email: email,
+          password: password,
+        ),
+        throwsA(
+          isA<AppException>().having(
+            (e) => e.title,
+            'title',
+            'メールアドレスもしくはパスワードが正しくありません',
+          ),
+        ),
+      );
+    });
   });
 }

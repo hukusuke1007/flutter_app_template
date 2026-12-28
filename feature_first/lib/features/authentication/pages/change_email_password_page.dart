@@ -142,8 +142,10 @@ class ChangeEmailPasswordPage extends HookConsumerWidget {
                 logger.info('invalid input data');
                 return;
               }
-              final oldPassword = oldPasswordFormFieldKey.currentState?.value;
-              final newPassword = newPasswordFormFieldKey.currentState?.value;
+              final oldPassword = oldPasswordFormFieldKey.currentState?.value
+                  ?.trim();
+              final newPassword = newPasswordFormFieldKey.currentState?.value
+                  ?.trim();
               if (oldPassword == null || newPassword == null) {
                 return;
               }

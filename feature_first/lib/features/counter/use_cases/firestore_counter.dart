@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/exceptions/app_exception.dart';
@@ -33,25 +34,31 @@ class FirestoreCounter extends _$FirestoreCounter {
     if (state.isLoading) {
       return;
     }
-    state = await AsyncValue.guard(() async {
+    final result = await AsyncValue.guard(() async {
       final userId = ref.read(firebaseAuthRepositoryProvider).loggedInUserId;
       if (userId == null) {
         throw AppException(title: 'ログインしてください');
       }
-      final prevCount = state.value?.count ?? 0;
-      final data =
-          state.value?.copyWith(
-            count: prevCount + incrementCount,
-          ) ??
-          Counter(count: incrementCount);
+      final counter = state.value ?? const Counter();
 
+      /// 取得済みの値に加算して保存すると、連打や複数端末で同時に更新した場合に加算分が失われる。
+      /// そのためサーバー側で加算する
       await ref
           .read(documentRepositoryProvider)
           .save(
             Counter.docPath(userId),
-            data: data.toDoc,
+            data: {
+              ...counter.toDoc,
+              'count': FieldValue.increment(incrementCount),
+            },
           );
-      return data;
+      final latest = state.value ?? counter;
+      return latest.copyWith(count: (latest.count ?? 0) + incrementCount);
     });
+
+    /// 保存中に画面が閉じられた場合は反映しない
+    if (ref.mounted) {
+      state = result;
+    }
   }
 }

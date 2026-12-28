@@ -73,7 +73,7 @@ extension DateExtension on DateTime {
 
   DateTime get startOfDay => clone.setHour(0, 0, 0, 0, 0);
 
-  DateTime get endOfDay => clone.setHour(23, 59, 59, 59, 59);
+  DateTime get endOfDay => clone.setHour(23, 59, 59, 999, 999);
 
   /// https://stackoverflow.com/questions/62872349/dart-flutter-get-first-datetime-of-this-week
   /// 週始まり（月）

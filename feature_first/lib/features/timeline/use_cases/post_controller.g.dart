@@ -50,7 +50,7 @@ final class PostControllerProvider
   }
 }
 
-String _$postControllerHash() => r'c8d46da276c16238cd220922bde87ba1a8845dd2';
+String _$postControllerHash() => r'e351c377990213f619b054d5a7e8452ddfebe8b4';
 
 final class PostControllerFamily extends $Family
     with

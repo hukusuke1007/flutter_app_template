@@ -143,8 +143,8 @@ class SignInWithEmailPage extends HookConsumerWidget {
                 logger.info('invalid input data');
                 return;
               }
-              final email = emailFormFieldKey.currentState?.value;
-              final password = passwordFormFieldKey.currentState?.value;
+              final email = emailFormFieldKey.currentState?.value?.trim();
+              final password = passwordFormFieldKey.currentState?.value?.trim();
               if (email == null || password == null) {
                 return;
               }

@@ -82,6 +82,51 @@ void main() {
       await tester.pumpAndSettle(); // アニメーションが発生するので終わるまで待ち、処理後の状態を反映する
       expect(find.text('ログインしました'), findsOneWidget); // 期待する文言が表示されていること
     });
+
+    testWidgets('メールアドレスの前後に空白があっても、取り除いてログインすること', (tester) async {
+      /// Mockにデータをセットする
+      when(
+        mockFirebaseAuthRepository.signInWithEmailAndPassword(email, password),
+      ).thenAnswer((_) async {
+        return MockUserCredential();
+      });
+
+      /// Widgetを構築
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            // ProviderにMockをセットする
+            firebaseAuthRepositoryProvider.overrideWithValue(
+              mockFirebaseAuthRepository,
+            ),
+          ],
+          child: const MaterialApp(
+            home: SignInWithEmailPage(),
+          ),
+        ),
+      );
+
+      /// テスト実施
+      await tester.enterText(
+        find.descendant(
+          of: find.byKey(const Key('emailTextField')),
+          matching: find.byType(TextFormField),
+        ),
+        ' $email ',
+      ); // メールアドレスを入力
+      await tester.enterText(
+        find.descendant(
+          of: find.byKey(const Key('passwordTextField')),
+          matching: find.byType(TextFormField),
+        ),
+        password,
+      ); // パスワードを入力
+      await tester.tap(find.byType(FilledButton)); // ボタンをタップ
+      await tester.pumpAndSettle(); // アニメーションが発生するので終わるまで待ち、処理後の状態を反映する
+      verify(
+        mockFirebaseAuthRepository.signInWithEmailAndPassword(email, password),
+      ).called(1); // 空白を取り除いた値が渡されていること
+    });
   });
 
   /// 異常系テストケース

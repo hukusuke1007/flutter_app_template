@@ -53,7 +53,7 @@ final class FetchPosterProvider
   }
 }
 
-String _$fetchPosterHash() => r'b7b9b5dd38daec8fd9ac6cd745d552395d0b902b';
+String _$fetchPosterHash() => r'e2deefcaa04073548890b4d96cccb51bf199e894';
 
 /// 投稿者を取得
 

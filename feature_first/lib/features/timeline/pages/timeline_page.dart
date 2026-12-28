@@ -88,6 +88,12 @@ class TimelinePage extends HookConsumerWidget {
               ref
                 ..invalidate(fetchTimelineProvider)
                 ..invalidate(fetchTimelinePostCountProvider);
+              // 失敗した場合はasyncValue側でエラーを表示する
+              try {
+                await ref.read(fetchTimelineProvider.future);
+              } on Exception catch (e) {
+                logger.shout(e);
+              }
             },
             onLoadMore: () async {
               try {

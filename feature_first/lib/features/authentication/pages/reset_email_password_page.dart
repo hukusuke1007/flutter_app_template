@@ -114,7 +114,7 @@ class ResetEmailPasswordPage extends HookConsumerWidget {
                 logger.info('invalid input data');
                 return;
               }
-              final email = emailFormFieldKey.currentState?.value;
+              final email = emailFormFieldKey.currentState?.value?.trim();
 
               if (email == null) {
                 return;
