@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:page_transition/page_transition.dart';
 
 import '../../../core/utils/tab_tap_operation_provider.dart';
@@ -37,29 +37,29 @@ class MainPage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final widgetsState =
         useState<List<(GlobalKey<NavigatorState>, String, Widget)>>(
-      [
-        (
-          GlobalKey<NavigatorState>(),
-          HomePage.pageName,
-          const HomePage(),
-        ),
-        (
-          GlobalKey<NavigatorState>(),
-          GithubUsersPage.pageName,
-          const GithubUsersPage()
-        ),
-        (
-          GlobalKey<NavigatorState>(),
-          MemoPage.pageName,
-          const MemoPage(),
-        ),
-        (
-          GlobalKey<NavigatorState>(),
-          SettingPage.pageName,
-          const SettingPage(),
-        ),
-      ],
-    );
+          [
+            (
+              GlobalKey<NavigatorState>(),
+              HomePage.pageName,
+              const HomePage(),
+            ),
+            (
+              GlobalKey<NavigatorState>(),
+              GithubUsersPage.pageName,
+              const GithubUsersPage(),
+            ),
+            (
+              GlobalKey<NavigatorState>(),
+              MemoPage.pageName,
+              const MemoPage(),
+            ),
+            (
+              GlobalKey<NavigatorState>(),
+              SettingPage.pageName,
+              const SettingPage(),
+            ),
+          ],
+        );
     final widgets = widgetsState.value;
 
     final selectedTabIndexState = useState(0);

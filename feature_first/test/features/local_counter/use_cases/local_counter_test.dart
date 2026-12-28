@@ -59,7 +59,7 @@ void main() {
         )..read(localCounterProvider);
 
         expect(
-          container.exists(localCounterProvider),
+          container.read(localCounterProvider.exists),
           isTrue,
         ); // Providerのインスタンスが生成されていることを確認
         expect(container.read(localCounterProvider), 0); // 期待値になっていること

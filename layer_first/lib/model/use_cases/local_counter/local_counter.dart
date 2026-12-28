@@ -9,7 +9,8 @@ part 'local_counter.g.dart';
 class LocalCounter extends _$LocalCounter {
   @override
   int build() {
-    final value = (ref
+    final value =
+        (ref
             .watch(sharedPreferencesRepositoryProvider)
             .fetch<int>(LocalCounter.localCounterKey)) ??
         0;

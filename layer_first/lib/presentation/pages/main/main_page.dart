@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../utils/tab_tap_operation_provider.dart';
 import '../github_users/github_users_page.dart';
@@ -16,19 +16,19 @@ class MainPage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final widgetsState =
         useState<List<(GlobalKey<NavigatorState>, String, Widget)>>(
-      [
-        (
-          GlobalKey<NavigatorState>(),
-          LocalCounterPage.pageName,
-          const LocalCounterPage(),
-        ),
-        (
-          GlobalKey<NavigatorState>(),
-          GithubUsersPage.pageName,
-          const GithubUsersPage(),
-        ),
-      ],
-    );
+          [
+            (
+              GlobalKey<NavigatorState>(),
+              LocalCounterPage.pageName,
+              const LocalCounterPage(),
+            ),
+            (
+              GlobalKey<NavigatorState>(),
+              GithubUsersPage.pageName,
+              const GithubUsersPage(),
+            ),
+          ],
+        );
     final widgets = widgetsState.value;
 
     final selectedTabIndexState = useState(0);

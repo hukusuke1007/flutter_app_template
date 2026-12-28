@@ -25,8 +25,8 @@ class FetchMyProfile extends _$FetchMyProfile {
         .watch(documentRepositoryProvider)
         .snapshots(Developer.docPath(userId))
         .map((event) {
-      final data = event.data();
-      return data != null ? Developer.fromJson(data) : null;
-    });
+          final data = event.data();
+          return data != null ? Developer.fromJson(data) : null;
+        });
   }
 }

@@ -24,8 +24,8 @@ class FetchFirestoreCounter extends _$FetchFirestoreCounter {
         .watch(documentRepositoryProvider)
         .snapshots(Counter.docPath(userId))
         .map((event) {
-      final data = event.data();
-      return data != null ? Counter.fromJson(data) : null;
-    });
+          final data = event.data();
+          return data != null ? Counter.fromJson(data) : null;
+        });
   }
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/context_extension.dart';
 import '../../res/button_style.dart';

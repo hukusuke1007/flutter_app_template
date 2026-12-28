@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:adaptive_dialog/adaptive_dialog.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_app_template/core/res/button_style.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/custom_hooks/use_effect_once.dart';
 import '../../../../core/custom_hooks/use_form_field_state_key.dart';
@@ -17,11 +17,10 @@ Future<void> showEditMemoDialog(
   BuildContext context, {
   Memo? data,
   required Future<ErrorMessage?> Function(String text, bool isUpdate) onSave,
-}) =>
-    showContentDialog<void>(
-      context: context,
-      contentWidget: _Dialog(data, onSave),
-    );
+}) => showContentDialog<void>(
+  context: context,
+  contentWidget: _Dialog(data, onSave),
+);
 
 class _Dialog extends HookConsumerWidget {
   const _Dialog(
@@ -91,8 +90,10 @@ class _Dialog extends HookConsumerWidget {
                   context.showSnackBar(isUpdate ? '更新しました' : '作成しました');
                   Navigator.pop(context);
                 } else {
-                  showOkAlertDialog(context: context, title: errorMessage)
-                      .ignore();
+                  showOkAlertDialog(
+                    context: context,
+                    title: errorMessage,
+                  ).ignore();
                 }
               }
             },
@@ -100,8 +101,10 @@ class _Dialog extends HookConsumerWidget {
               padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
               child: Text(
                 '投稿する',
-                style: context.bodyStyle
-                    .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                style: context.bodyStyle.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
                 maxLines: 1,
               ),
             ),

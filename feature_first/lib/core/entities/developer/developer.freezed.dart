@@ -29,16 +29,21 @@ $DeveloperCopyWith<Developer> get copyWith => _$DeveloperCopyWithImpl<Developer>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Developer&&(identical(other.developerId, developerId) || other.developerId == developerId)&&(identical(other.name, name) || other.name == name)&&(identical(other.image, image) || other.image == image)&&(identical(other.birthdate, birthdate) || other.birthdate == birthdate)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  final _this = this as Developer;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Developer&&(identical(other.developerId, _this.developerId) || other.developerId == _this.developerId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.image, _this.image) || other.image == _this.image)&&(identical(other.birthdate, _this.birthdate) || other.birthdate == _this.birthdate)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,developerId,name,image,birthdate,createdAt,updatedAt);
+int get hashCode {
+  final _this = this as Developer;
+  return Object.hash(runtimeType,_this.developerId,_this.name,_this.image,_this.birthdate,_this.createdAt,_this.updatedAt);
+}
 
 @override
 String toString() {
-  return 'Developer(developerId: $developerId, name: $name, image: $image, birthdate: $birthdate, createdAt: $createdAt, updatedAt: $updatedAt)';
+  final _this = this as Developer;
+  return 'Developer(developerId: ${_this.developerId}, name: ${_this.name}, image: ${_this.image}, birthdate: ${_this.birthdate}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -244,16 +249,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Developer&&(identical(other.developerId, developerId) || other.developerId == developerId)&&(identical(other.name, name) || other.name == name)&&(identical(other.image, image) || other.image == image)&&(identical(other.birthdate, birthdate) || other.birthdate == birthdate)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Developer&&(identical(other.developerId, developerId) || other.developerId == developerId)&&(identical(other.name, name) || other.name == name)&&(identical(other.image, image) || other.image == image)&&(identical(other.birthdate, birthdate) || other.birthdate == birthdate)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,developerId,name,image,birthdate,createdAt,updatedAt);
+int get hashCode {
+    return Object.hash(runtimeType,developerId,name,image,birthdate,createdAt,updatedAt);
+}
 
 @override
 String toString() {
-  return 'Developer(developerId: $developerId, name: $name, image: $image, birthdate: $birthdate, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'Developer(developerId: $developerId, name: $name, image: $image, birthdate: $birthdate, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 

@@ -29,6 +29,9 @@ class FirebaseMessagingRepository {
 
   Stream<String> get fetchToken => _token;
 
+  // 後継のregister()はトークンではなくFIDでの登録になり、ネイティブ側の設定とサーバー側の送信先の変更が必要。
+  // 移行するまではトークンAPIを利用する
+  // ignore: deprecated_member_use
   Future<String?> get token => _firebaseMessaging.getToken();
 
   void configureListener() {
@@ -38,6 +41,7 @@ class FirebaseMessagingRepository {
     _isFetch = true;
     FirebaseMessaging.onMessage.listen(_message.add);
     FirebaseMessaging.onMessageOpenedApp.listen(_openedApp.add);
+    // ignore: deprecated_member_use
     _firebaseMessaging.onTokenRefresh.listen(_token.add);
   }
 
@@ -53,6 +57,7 @@ class FirebaseMessagingRepository {
   Future<void> unsubscribeFromTopic(Topics topic) =>
       _firebaseMessaging.unsubscribeFromTopic(topic.name);
 
+  // ignore: deprecated_member_use
   Future<void> deleteToken() => _firebaseMessaging.deleteToken();
 
   Future<void> dispose() async {

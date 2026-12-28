@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
+import 'package:material_ui/material_ui.dart';
 
 Future<CroppedFile?> cropAvatar(BuildContext context, String path) =>
     _cropImage(

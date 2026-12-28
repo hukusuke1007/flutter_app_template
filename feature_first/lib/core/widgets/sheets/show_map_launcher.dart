@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
 import 'package:map_launcher/map_launcher.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/context_extension.dart';
 import '../../utils/vibration.dart';

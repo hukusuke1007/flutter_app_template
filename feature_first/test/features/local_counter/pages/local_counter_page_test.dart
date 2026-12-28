@@ -1,11 +1,11 @@
 // ignore_for_file: scoped_providers_should_specify_dependencies
-import 'package:flutter/material.dart';
 import 'package:flutter_app_template/core/repositories/shared_preferences/shared_preference_key.dart';
 import 'package:flutter_app_template/core/repositories/shared_preferences/shared_preference_repository.dart';
 import 'package:flutter_app_template/core/utils/logger.dart';
 import 'package:flutter_app_template/features/counter/pages/local_counter_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 
@@ -38,8 +38,9 @@ void main() {
     testWidgets('カウントアップして、期待する数値が表示されること', (tester) async {
       /// Mockにデータをセットする
       when(
-        mockSharedPreferencesRepository
-            .fetch<int>(SharedPreferencesKey.localCounter),
+        mockSharedPreferencesRepository.fetch<int>(
+          SharedPreferencesKey.localCounter,
+        ),
       ).thenAnswer((_) => 0);
       when(
         mockSharedPreferencesRepository.save<int>(
@@ -74,8 +75,9 @@ void main() {
     testWidgets('カウントダウンして、期待する数値が表示されること', (tester) async {
       /// Mockにデータをセットする
       when(
-        mockSharedPreferencesRepository
-            .fetch<int>(SharedPreferencesKey.localCounter),
+        mockSharedPreferencesRepository.fetch<int>(
+          SharedPreferencesKey.localCounter,
+        ),
       ).thenAnswer((_) => 0);
       when(
         mockSharedPreferencesRepository.save(

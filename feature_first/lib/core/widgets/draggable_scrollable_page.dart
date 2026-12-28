@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../extensions/context_extension.dart';
 
@@ -68,7 +68,9 @@ class _State extends State<DraggableScrollablePage> {
     final pixels = position.pixels;
 
     /// scaleDownOffset分は遊びとして縮小させず、それを超えた分だけ縮小に使う
-    final margin = pixels >= -_scaleDownOffset ? 0.0 : -pixels - _scaleDownOffset;
+    final margin = pixels >= -_scaleDownOffset
+        ? 0.0
+        : -pixels - _scaleDownOffset;
 
     final deviceWidth = context.deviceWidth;
     final scale = (deviceWidth - margin * 2) / deviceWidth;
@@ -99,9 +101,9 @@ class _State extends State<DraggableScrollablePage> {
           Positioned.fill(
             child: ValueListenableBuilder<double>(
               valueListenable: _scale,
-              builder:
-                  (context, scale, _) =>
-                      ColoredBox(color: baseColor.withValues(alpha: _opacityOf(scale))),
+              builder: (context, scale, _) => ColoredBox(
+                color: baseColor.withValues(alpha: _opacityOf(scale)),
+              ),
             ),
           ),
           if (widget.enableBlur)
@@ -123,27 +125,25 @@ class _State extends State<DraggableScrollablePage> {
               valueListenable: _scale,
               child: SingleChildScrollView(
                 controller: _scrollController,
-                physics:
-                    Theme.of(context).platform == TargetPlatform.android
-                        ? const BouncingScrollPhysics()
-                        : const AlwaysScrollableScrollPhysics(),
+                physics: Theme.of(context).platform == TargetPlatform.android
+                    ? const BouncingScrollPhysics()
+                    : const AlwaysScrollableScrollPhysics(),
                 child: widget.pageBuilder(_scrollController),
               ),
-              builder:
-                  (context, scale, child) => Transform.scale(
-                    scale: scale,
-                    child: Hero(
-                      tag: widget.heroTag,
-                      child: Material(
-                        color: Colors.transparent,
-                        child: Scrollbar(
-                          thickness: scale < 1.0 ? 0 : 3,
-                          controller: _scrollController,
-                          child: child!,
-                        ),
-                      ),
+              builder: (context, scale, child) => Transform.scale(
+                scale: scale,
+                child: Hero(
+                  tag: widget.heroTag,
+                  child: Material(
+                    color: Colors.transparent,
+                    child: Scrollbar(
+                      thickness: scale < 1.0 ? 0 : 3,
+                      controller: _scrollController,
+                      child: child!,
                     ),
                   ),
+                ),
+              ),
             ),
           ),
         ],

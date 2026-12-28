@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:adaptive_dialog/adaptive_dialog.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/extensions/context_extension.dart';
 import '../../../core/extensions/exception_extension.dart';
@@ -64,8 +64,10 @@ class EmailVerificationPage extends HookConsumerWidget {
             children: [
               /// 現在のメールアドレス
               CurrentEmailAddressText(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 16, horizontal: 32),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 16,
+                  horizontal: 32,
+                ),
                 email: currentEmail ?? '-',
               ),
               if (emailVerified != null)
@@ -76,8 +78,9 @@ class EmailVerificationPage extends HookConsumerWidget {
                         ? '本人確認済みです'
                         : 'お使いのメールアドレスの確認が必要です。確認用メールを送信して本人確認をしてください。',
                     style: context.bodyStyle.copyWith(
-                      color:
-                          emailVerified ? Colors.blueAccent : Colors.redAccent,
+                      color: emailVerified
+                          ? Colors.blueAccent
+                          : Colors.redAccent,
                     ),
                     textAlign: TextAlign.start,
                   ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/extensions/context_extension.dart';
 import '../../../../core/extensions/string_extension.dart';
@@ -48,8 +48,10 @@ class EmailTextField extends StatelessWidget {
             focusNode: focusNode,
             decoration: InputDecoration(
               hintText: hintText,
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 10,
+                vertical: 10,
+              ),
               border: const OutlineInputBorder(),
               isDense: true,
               counterText: counterText,
@@ -61,7 +63,8 @@ class EmailTextField extends StatelessWidget {
             ),
             key: textFormFieldKey,
             initialValue: initialValue,
-            validator: validator ??
+            validator:
+                validator ??
                 (value) => (value == null || !value.trim().isEmail)
                     ? '正しいメールアドレスを入力してください'
                     : null,

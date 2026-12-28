@@ -30,8 +30,7 @@ class AuthStateController extends _$AuthStateController {
       LoginType.anonymously => AuthState.signInWithAnonymously,
       LoginType.email ||
       LoginType.apple ||
-      LoginType.google =>
-        AuthState.signIn,
+      LoginType.google => AuthState.signIn,
     };
   }
 

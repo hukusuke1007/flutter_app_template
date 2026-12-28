@@ -1,8 +1,8 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/extensions/context_extension.dart';
 import '../../app_wrapper/pages/main_page.dart';
@@ -57,8 +57,9 @@ class TopEmailFeaturePage extends HookConsumerWidget {
               ListTile(
                 title: Text(
                   'サインアップ',
-                  style:
-                      context.bodyStyle.copyWith(fontWeight: FontWeight.bold),
+                  style: context.bodyStyle.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 trailing: const Icon(
                   Icons.arrow_forward_ios_rounded,
@@ -72,8 +73,9 @@ class TopEmailFeaturePage extends HookConsumerWidget {
               ListTile(
                 title: Text(
                   'サインイン',
-                  style:
-                      context.bodyStyle.copyWith(fontWeight: FontWeight.bold),
+                  style: context.bodyStyle.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 trailing: const Icon(
                   Icons.arrow_forward_ios_rounded,
@@ -87,8 +89,9 @@ class TopEmailFeaturePage extends HookConsumerWidget {
               ListTile(
                 title: Text(
                   'パスワード変更',
-                  style:
-                      context.bodyStyle.copyWith(fontWeight: FontWeight.bold),
+                  style: context.bodyStyle.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 trailing: const Icon(
                   Icons.arrow_forward_ios_rounded,
@@ -102,8 +105,9 @@ class TopEmailFeaturePage extends HookConsumerWidget {
               ListTile(
                 title: Text(
                   'パスワードリセット',
-                  style:
-                      context.bodyStyle.copyWith(fontWeight: FontWeight.bold),
+                  style: context.bodyStyle.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 trailing: const Icon(
                   Icons.arrow_forward_ios_rounded,
@@ -117,8 +121,9 @@ class TopEmailFeaturePage extends HookConsumerWidget {
               ListTile(
                 title: Text(
                   'メールアドレスの変更',
-                  style:
-                      context.bodyStyle.copyWith(fontWeight: FontWeight.bold),
+                  style: context.bodyStyle.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 trailing: const Icon(
                   Icons.arrow_forward_ios_rounded,
@@ -132,8 +137,9 @@ class TopEmailFeaturePage extends HookConsumerWidget {
               ListTile(
                 title: Text(
                   'メールアドレス本人認証',
-                  style:
-                      context.bodyStyle.copyWith(fontWeight: FontWeight.bold),
+                  style: context.bodyStyle.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 trailing: const Icon(
                   Icons.arrow_forward_ios_rounded,

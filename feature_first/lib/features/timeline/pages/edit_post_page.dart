@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:adaptive_dialog/adaptive_dialog.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/custom_hooks/use_form_field_state_key.dart';
 import '../../../core/extensions/context_extension.dart';
@@ -152,8 +152,9 @@ class EditPostPage extends HookConsumerWidget {
                 children: [
                   Text(
                     '内容',
-                    style:
-                        context.bodyStyle.copyWith(fontWeight: FontWeight.bold),
+                    style: context.bodyStyle.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   TextFormField(
                     key: textFormFieldKey,
@@ -161,14 +162,16 @@ class EditPostPage extends HookConsumerWidget {
                     style: context.bodyStyle,
                     decoration: const InputDecoration(
                       hintText: 'Aa',
-                      contentPadding:
-                          EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 8,
+                      ),
                       border: OutlineInputBorder(), // 外枠付きデザイン
                     ),
                     validator: (value) =>
                         (value == null || value.trim().isEmpty)
-                            ? '内容を入力してください'
-                            : null,
+                        ? '内容を入力してください'
+                        : null,
                     minLines: 4,
                     maxLines: 16,
                     maxLength: 1024,

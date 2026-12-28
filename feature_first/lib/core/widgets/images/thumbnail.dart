@@ -1,8 +1,8 @@
 import 'dart:io';
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:extended_image/extended_image.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// サムネイル（四角）
 class Thumbnail extends StatelessWidget {
@@ -219,13 +219,13 @@ class CircleThumbnail extends StatelessWidget {
           onTap: isLoading ? null : onTap,
           child: isLoading
               ? loadingWidget ??
-                  Center(
-                    child: SizedBox(
-                      width: size,
-                      height: size,
-                      child: const CupertinoActivityIndicator(),
-                    ),
-                  )
+                    Center(
+                      child: SizedBox(
+                        width: size,
+                        height: size,
+                        child: const CupertinoActivityIndicator(),
+                      ),
+                    )
               : image(),
         ),
       ),

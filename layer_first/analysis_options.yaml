@@ -1,6 +1,6 @@
 include: package:pedantic_mono/analysis_options.yaml
 plugins:
-  riverpod_lint: ^3.1.8
+  riverpod_lint: ^3.2.0
 analyzer:
   exclude:
     - lib/**/*.g.dart
@@ -9,6 +9,11 @@ analyzer:
     - lib/**/l10n/*.dart
     - lib/gen/*.dart
     - lib/**/gen/*.dart
+    - build/**
+    - android/**
+    - ios/**
+    - macos/**
+    - linux/**
   errors:
     invalid_annotation_target: ignore
     specify_nonobvious_property_types: ignore
@@ -18,3 +23,6 @@ linter:
     lines_longer_than_80_chars: false
     avoid_positional_boolean_parameters: false
     use_setters_to_change_properties: false
+    # Dart 3.13以降のprimary constructor構文への書き換えを促すルール。既存の記法を維持するため無効化する
+    use_primary_constructors: false
+    unnecessary_type_name_in_constructor: false

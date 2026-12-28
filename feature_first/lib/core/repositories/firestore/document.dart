@@ -37,10 +37,10 @@ class Document<T extends Object> extends Equatable {
 
   /// Entity copy
   Document<T> copyWith(T newEntity) => Document(
-        ref: ref,
-        exists: exists,
-        entity: newEntity,
-      );
+    ref: ref,
+    exists: exists,
+    entity: newEntity,
+  );
 
   @override
   List<Object?> get props => [ref, exists, entity];

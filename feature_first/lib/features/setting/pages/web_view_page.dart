@@ -2,13 +2,13 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:collection/collection.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/extensions/context_extension.dart';
@@ -191,12 +191,13 @@ class WebViewPage extends HookConsumerWidget {
                     onWebViewCreated: (controller) {
                       webViewController.value = controller;
                     },
-                    onPermissionRequest: (controller, request) => Future.value(
-                      PermissionResponse(
-                        resources: request.resources,
-                        action: PermissionResponseAction.GRANT,
-                      ),
-                    ),
+                    onPermissionRequest: (controller, request) =>
+                        Future.syncValue(
+                          PermissionResponse(
+                            resources: request.resources,
+                            action: PermissionResponseAction.GRANT,
+                          ),
+                        ),
                     onProgressChanged: (controller, value) {
                       if (context.mounted) {
                         progressState.value = value / 100;
@@ -205,29 +206,30 @@ class WebViewPage extends HookConsumerWidget {
                     onConsoleMessage: (controller, consoleMessage) {
                       logger.info(consoleMessage);
                     },
-                    shouldOverrideUrlLoading: (controller, navigationAction) async {
-                      // https://github.com/pichillilorenzo/flutter_inappwebview/blob/master/flutter_inappwebview/example/lib/in_app_webiew_example.screen.dart#L141
-                      final uri = navigationAction.request.url;
-                      if (uri != null) {
-                        if (![
-                          'http',
-                          'https',
-                          'file',
-                          'chrome',
-                          'data',
-                          'javascript',
-                          'about',
-                        ].contains(uri.scheme)) {
-                          if (await canLaunchUrl(uri)) {
-                            await launchUrl(uri);
+                    shouldOverrideUrlLoading:
+                        (controller, navigationAction) async {
+                          // https://github.com/pichillilorenzo/flutter_inappwebview/blob/master/flutter_inappwebview/example/lib/in_app_webiew_example.screen.dart#L141
+                          final uri = navigationAction.request.url;
+                          if (uri != null) {
+                            if (![
+                              'http',
+                              'https',
+                              'file',
+                              'chrome',
+                              'data',
+                              'javascript',
+                              'about',
+                            ].contains(uri.scheme)) {
+                              if (await canLaunchUrl(uri)) {
+                                await launchUrl(uri);
 
-                            return NavigationActionPolicy.CANCEL;
+                                return NavigationActionPolicy.CANCEL;
+                              }
+                            }
                           }
-                        }
-                      }
 
-                      return NavigationActionPolicy.ALLOW;
-                    },
+                          return NavigationActionPolicy.ALLOW;
+                        },
                     onLoadStart: (_, url) {
                       urlState.value = url?.toString() ?? '';
                     },

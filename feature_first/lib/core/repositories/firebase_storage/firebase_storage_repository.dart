@@ -69,7 +69,7 @@ class FirebaseStorageRepository {
       uploadTask.snapshotEvents.listen(uploader.add);
     }
     final snapshot = await uploadTask.whenComplete(() => null);
-    return snapshot.ref.getMetadata();
+    return await snapshot.ref.getMetadata();
   }
 
   Future<FullMetadata> saveWithString(
@@ -83,7 +83,7 @@ class FirebaseStorageRepository {
       uploadTask.snapshotEvents.listen(uploader.add);
     }
     final snapshot = await uploadTask.whenComplete(() => null);
-    return snapshot.ref.getMetadata();
+    return await snapshot.ref.getMetadata();
   }
 
   Future<String> fetchDownloadUrl(String path) =>
