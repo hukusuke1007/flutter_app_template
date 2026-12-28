@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:adaptive_dialog/adaptive_dialog.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/custom_hooks/use_effect_once.dart';
 import '../../../core/custom_hooks/use_form_field_state_key.dart';
@@ -82,8 +82,10 @@ class ChangeEmailAddressPage extends HookConsumerWidget {
               children: [
                 /// 現在のメールアドレス
                 CurrentEmailAddressText(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 16, horizontal: 32),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 16,
+                    horizontal: 32,
+                  ),
                   email: currentEmail ?? '-',
                 ),
 
@@ -109,8 +111,8 @@ class ChangeEmailAddressPage extends HookConsumerWidget {
                   title: '新しいメールアドレス（確認）',
                   hintText: '確認用メールアドレスを入力',
                   validator: (value) {
-                    final emailText =
-                        newEmailFormFieldKey.currentState?.value?.trim();
+                    final emailText = newEmailFormFieldKey.currentState?.value
+                        ?.trim();
                     if (value == null ||
                         !value.trim().isEmail ||
                         value != emailText) {

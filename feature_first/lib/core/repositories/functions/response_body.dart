@@ -18,7 +18,7 @@ ResponseBody _$fromJson(dynamic data) {
 }
 
 Map<String, dynamic> _$toJson(ResponseBody instance) => <String, dynamic>{
-      'status': instance.status,
-      'data': instance.data,
-      'error': instance.error,
-    };
+  'status': instance.status,
+  'data': instance.data,
+  'error': instance.error,
+};

@@ -29,16 +29,21 @@ $MemoCopyWith<Memo> get copyWith => _$MemoCopyWithImpl<Memo>(this as Memo, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Memo&&(identical(other.memoId, memoId) || other.memoId == memoId)&&(identical(other.text, text) || other.text == text)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  final _this = this as Memo;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Memo&&(identical(other.memoId, _this.memoId) || other.memoId == _this.memoId)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,memoId,text,createdAt,updatedAt);
+int get hashCode {
+  final _this = this as Memo;
+  return Object.hash(runtimeType,_this.memoId,_this.text,_this.createdAt,_this.updatedAt);
+}
 
 @override
 String toString() {
-  return 'Memo(memoId: $memoId, text: $text, createdAt: $createdAt, updatedAt: $updatedAt)';
+  final _this = this as Memo;
+  return 'Memo(memoId: ${_this.memoId}, text: ${_this.text}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -228,16 +233,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Memo&&(identical(other.memoId, memoId) || other.memoId == memoId)&&(identical(other.text, text) || other.text == text)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Memo&&(identical(other.memoId, memoId) || other.memoId == memoId)&&(identical(other.text, text) || other.text == text)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,memoId,text,createdAt,updatedAt);
+int get hashCode {
+    return Object.hash(runtimeType,memoId,text,createdAt,updatedAt);
+}
 
 @override
 String toString() {
-  return 'Memo(memoId: $memoId, text: $text, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'Memo(memoId: $memoId, text: $text, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 

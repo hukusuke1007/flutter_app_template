@@ -29,16 +29,21 @@ $StorageFileCopyWith<StorageFile> get copyWith => _$StorageFileCopyWithImpl<Stor
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StorageFile&&(identical(other.url, url) || other.url == url)&&(identical(other.path, path) || other.path == path)&&(identical(other.mimeType, mimeType) || other.mimeType == mimeType)&&const DeepCollectionEquality().equals(other.metadata, metadata));
+  final _this = this as StorageFile;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StorageFile&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.path, _this.path) || other.path == _this.path)&&(identical(other.mimeType, _this.mimeType) || other.mimeType == _this.mimeType)&&const DeepCollectionEquality().equals(other.metadata, _this.metadata));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,url,path,mimeType,const DeepCollectionEquality().hash(metadata));
+int get hashCode {
+  final _this = this as StorageFile;
+  return Object.hash(runtimeType,_this.url,_this.path,_this.mimeType,const DeepCollectionEquality().hash(_this.metadata));
+}
 
 @override
 String toString() {
-  return 'StorageFile(url: $url, path: $path, mimeType: $mimeType, metadata: $metadata)';
+  final _this = this as StorageFile;
+  return 'StorageFile(url: ${_this.url}, path: ${_this.path}, mimeType: ${_this.mimeType}, metadata: ${_this.metadata})';
 }
 
 
@@ -236,16 +241,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StorageFile&&(identical(other.url, url) || other.url == url)&&(identical(other.path, path) || other.path == path)&&(identical(other.mimeType, mimeType) || other.mimeType == mimeType)&&const DeepCollectionEquality().equals(other._metadata, _metadata));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StorageFile&&(identical(other.url, url) || other.url == url)&&(identical(other.path, path) || other.path == path)&&(identical(other.mimeType, mimeType) || other.mimeType == mimeType)&&const DeepCollectionEquality().equals(other.metadata, _metadata));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,url,path,mimeType,const DeepCollectionEquality().hash(_metadata));
+int get hashCode {
+    return Object.hash(runtimeType,url,path,mimeType,const DeepCollectionEquality().hash(_metadata));
+}
 
 @override
 String toString() {
-  return 'StorageFile(url: $url, path: $path, mimeType: $mimeType, metadata: $metadata)';
+    return 'StorageFile(url: $url, path: $path, mimeType: $mimeType, metadata: $metadata)';
 }
 
 

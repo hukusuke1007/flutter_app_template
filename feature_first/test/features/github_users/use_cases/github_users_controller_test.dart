@@ -5,6 +5,7 @@ import 'package:flutter_app_template/features/github_users/repositories/github_a
 import 'package:flutter_app_template/features/github_users/use_cases/github_users_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:hooks_riverpod/misc.dart' show ProviderDisposedException;
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 
@@ -78,7 +79,7 @@ void main() {
         ); // build内が処理されるまで待つ
 
         expect(
-          container.exists(githubUsersControllerProvider),
+          container.read(githubUsersControllerProvider.exists),
           isTrue,
         ); // Providerのインスタンスが生成されていることを確認
         expect(
@@ -109,7 +110,7 @@ void main() {
         await container.pump(); // Providerが再構築されるまで待つ
 
         expect(
-          container.exists(githubUsersControllerProvider),
+          container.read(githubUsersControllerProvider.exists),
           isFalse,
         ); // 破棄されたことを確認
       },
@@ -154,9 +155,9 @@ void main() {
         final controller = container.read(
           githubUsersControllerProvider.notifier,
         );
-        expect(controller.future, throwsA(isA<StateError>()));
+        expect(controller.future, throwsA(isA<ProviderDisposedException>()));
         expect(
-          container.exists(githubUsersControllerProvider),
+          container.read(githubUsersControllerProvider.exists),
           isTrue,
         ); // Providerのインスタンスが生成されていることを確認
         expect(
@@ -173,7 +174,7 @@ void main() {
         await container.pump(); // Providerが再構築されるまで待つ
 
         expect(
-          container.exists(githubUsersControllerProvider),
+          container.read(githubUsersControllerProvider.exists),
           isFalse,
         ); // 破棄されたことを確認
       },

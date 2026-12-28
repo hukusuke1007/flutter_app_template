@@ -6,6 +6,6 @@ enum MenuResultType {
   block('ブロック'),
   ;
 
-  const MenuResultType(this.label);
+  MenuResultType(this.label);
   final String label;
 }

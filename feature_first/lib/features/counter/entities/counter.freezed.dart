@@ -29,16 +29,21 @@ $CounterCopyWith<Counter> get copyWith => _$CounterCopyWithImpl<Counter>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Counter&&(identical(other.count, count) || other.count == count)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  final _this = this as Counter;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Counter&&(identical(other.count, _this.count) || other.count == _this.count)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,count,createdAt,updatedAt);
+int get hashCode {
+  final _this = this as Counter;
+  return Object.hash(runtimeType,_this.count,_this.createdAt,_this.updatedAt);
+}
 
 @override
 String toString() {
-  return 'Counter(count: $count, createdAt: $createdAt, updatedAt: $updatedAt)';
+  final _this = this as Counter;
+  return 'Counter(count: ${_this.count}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -226,16 +231,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Counter&&(identical(other.count, count) || other.count == count)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Counter&&(identical(other.count, count) || other.count == count)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,count,createdAt,updatedAt);
+int get hashCode {
+    return Object.hash(runtimeType,count,createdAt,updatedAt);
+}
 
 @override
 String toString() {
-  return 'Counter(count: $count, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'Counter(count: $count, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 

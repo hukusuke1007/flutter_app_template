@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:adaptive_dialog/adaptive_dialog.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../../core/custom_hooks/use_effect_once.dart';
@@ -251,18 +251,17 @@ class PostDetailPage extends HookConsumerWidget {
           ],
         ),
       ),
-      floatingActionButton:
-          isMyData
-              ? FloatingActionButton(
-                onPressed: () {
-                  EditPostPage.push(
-                    context,
-                    args: EditPostPageArgs(posterId: posterId, postId: postId),
-                  );
-                },
-                child: const Icon(Icons.edit),
-              )
-              : null,
+      floatingActionButton: isMyData
+          ? FloatingActionButton(
+              onPressed: () {
+                EditPostPage.push(
+                  context,
+                  args: EditPostPageArgs(posterId: posterId, postId: postId),
+                );
+              },
+              child: const Icon(Icons.edit),
+            )
+          : null,
     );
   }
 }

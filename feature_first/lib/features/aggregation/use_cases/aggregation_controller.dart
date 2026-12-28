@@ -16,13 +16,14 @@ typedef Result = ({int? value, int? status});
 class AggregationController extends _$AggregationController {
   @override
   Future<List<Result>> build() async {
-    final snap =
-        await FirebaseFirestore.instance.collection('aggregation').get();
+    final snap = await FirebaseFirestore.instance
+        .collection('aggregation')
+        .get();
     return snap.docs
         .map(
           (e) => (
             value: e.data()['value'] as int?,
-            status: e.data()['status'] as int?
+            status: e.data()['status'] as int?,
           ),
         )
         .toList();

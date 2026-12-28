@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/extensions/context_extension.dart';
 import '../../../../core/extensions/string_extension.dart';
@@ -50,8 +50,10 @@ class PasswordTextField extends HookWidget {
             focusNode: focusNode,
             decoration: InputDecoration(
               hintText: hintText,
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 10,
+                vertical: 10,
+              ),
               border: const OutlineInputBorder(),
               isDense: true,
               counterText: counterText,
@@ -65,7 +67,8 @@ class PasswordTextField extends HookWidget {
             key: textFormFieldKey,
             initialValue: initialValue,
             obscureText: !visibleState.value,
-            validator: validator ??
+            validator:
+                validator ??
                 (value) => (value == null || !value.trim().isPassword)
                     ? '正しいパスワードを入力してください'
                     : null,

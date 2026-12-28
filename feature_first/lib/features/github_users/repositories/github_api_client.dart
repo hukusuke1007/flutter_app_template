@@ -22,7 +22,6 @@ GithubApiClient githubApiClient(Ref ref) {
 }
 
 @RestApi()
-// ignore:one_member_abstracts
 abstract class GithubApiClient {
   factory GithubApiClient(Dio dio, {String baseUrl}) = _GithubApiClient;
 

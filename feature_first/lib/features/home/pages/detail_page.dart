@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/extensions/context_extension.dart';
 import '../../../core/res/gen/assets.gen.dart';
@@ -16,14 +16,13 @@ class DetailPage extends StatelessWidget {
   static Future<void> show(
     BuildContext context, {
     required String heroTag,
-  }) =>
-      TransparentRoute.show<void>(
-        context,
-        DraggableScrollablePage(
-          heroTag: heroTag,
-          pageBuilder: (_) => const DetailPage(),
-        ),
-      );
+  }) => TransparentRoute.show<void>(
+    context,
+    DraggableScrollablePage(
+      heroTag: heroTag,
+      pageBuilder: (_) => const DetailPage(),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {

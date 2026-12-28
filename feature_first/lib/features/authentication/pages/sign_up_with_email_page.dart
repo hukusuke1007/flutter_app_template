@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:adaptive_dialog/adaptive_dialog.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/custom_hooks/use_effect_once.dart';
 import '../../../core/custom_hooks/use_form_field_state_key.dart';
@@ -110,8 +110,10 @@ class SignUpWithEmailPage extends HookConsumerWidget {
                   title: '確認用パスワード',
                   hintText: '確認用パスワードを入力',
                   validator: (value) {
-                    final passwordText =
-                        passwordFormFieldKey.currentState?.value?.trim();
+                    final passwordText = passwordFormFieldKey
+                        .currentState
+                        ?.value
+                        ?.trim();
                     if (value == null ||
                         !value.trim().isPassword ||
                         value != passwordText) {

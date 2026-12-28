@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Material と InkWell を組み合わせたカスタムタップ可能なウィジェット。
 ///

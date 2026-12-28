@@ -3,6 +3,7 @@ import 'package:flutter_app_template/model/repositories/github_api/github_api_re
 import 'package:flutter_app_template/model/use_cases/github_users/github_users_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:hooks_riverpod/misc.dart' show ProviderDisposedException;
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 
@@ -111,7 +112,7 @@ void main() {
       final controller = container.read(githubUsersControllerProvider.notifier);
 
       // https://riverpod.dev/ja/docs/whats_new#when-reading-a-provider-results-in-an-exception-the-error-is-now-wrapped-in-a-providerexception
-      expect(controller.future, throwsA(isA<StateError>()));
+      expect(controller.future, throwsA(isA<ProviderDisposedException>()));
       verify(mockRepository.fetchUsers(since: 0, perPage: 20)).called(1);
     });
   });

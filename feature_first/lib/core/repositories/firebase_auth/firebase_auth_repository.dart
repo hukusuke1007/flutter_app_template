@@ -32,7 +32,7 @@ class FirebaseAuthRepository {
   bool get isEmailVerified => _auth.currentUser?.emailVerified ?? false;
 
   Future<String?> get idToken async {
-    return _auth.currentUser?.getIdToken(true);
+    return await _auth.currentUser?.getIdToken(true);
   }
 
   LoginType? get loginType {
@@ -86,11 +86,11 @@ class FirebaseAuthRepository {
   }
 
   Future<String?> getIdToken({bool forceRefresh = false}) async {
-    return _auth.currentUser?.getIdToken(forceRefresh);
+    return await _auth.currentUser?.getIdToken(forceRefresh);
   }
 
   Future<IdTokenResult?> getIdTokenResult({bool forceRefresh = false}) async {
-    return _auth.currentUser?.getIdTokenResult(forceRefresh);
+    return await _auth.currentUser?.getIdTokenResult(forceRefresh);
   }
 
   Future<Map<String, dynamic>?> getClaim({bool forceRefresh = false}) async {

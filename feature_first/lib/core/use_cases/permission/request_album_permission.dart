@@ -24,12 +24,12 @@ class RequestAlbumPermission {
             .read(deviceInfoRepositoryProvider)
             .androidInfo;
         if (androidInfo.version.sdkInt >= 33) {
-          return Permission.photos.request();
+          return await Permission.photos.request();
         } else {
-          return Permission.storage.request();
+          return await Permission.storage.request();
         }
       } else {
-        return Permission.photos.request();
+        return await Permission.photos.request();
       }
     });
     return status.isGranted;

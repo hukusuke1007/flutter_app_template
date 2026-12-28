@@ -9,8 +9,7 @@ extension DateExtension on DateTime {
   String format({
     String pattern = 'yyyy/MM/dd HH:mm:ss',
     String locale = 'ja_JP',
-  }) =>
-      DateFormat(pattern, locale).format(this);
+  }) => DateFormat(pattern, locale).format(this);
 
   DateTime toJst() {
     return toUtc().add(const Duration(hours: 9));
@@ -56,22 +55,21 @@ extension DateExtension on DateTime {
     int? second,
     int? millisecond,
     int? microsecond,
-  ]) =>
-      DateTime(
-        year,
-        month,
-        day,
-        hour,
-        minute ?? this.minute,
-        second ?? this.second,
-        millisecond ?? this.millisecond,
-        microsecond ?? this.microsecond,
-      );
+  ]) => DateTime(
+    year,
+    month,
+    day,
+    hour,
+    minute ?? this.minute,
+    second ?? this.second,
+    millisecond ?? this.millisecond,
+    microsecond ?? this.microsecond,
+  );
 
   DateTime get clone => DateTime.fromMicrosecondsSinceEpoch(
-        microsecondsSinceEpoch,
-        isUtc: isUtc,
-      );
+    microsecondsSinceEpoch,
+    isUtc: isUtc,
+  );
 
   DateTime get startOfDay => clone.setHour(0, 0, 0, 0, 0);
 

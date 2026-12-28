@@ -1,14 +1,13 @@
 // ignore_for_file: scoped_providers_should_specify_dependencies
-import 'package:flutter/material.dart';
 import 'package:flutter_app_template/core/utils/logger.dart';
 import 'package:flutter_app_template/features/github_users/entities/user.dart';
 import 'package:flutter_app_template/features/github_users/pages/github_users_page.dart';
 import 'package:flutter_app_template/features/github_users/repositories/github_api_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
- 
 
 import 'github_users_page_test.mocks.dart';
 
@@ -40,26 +39,26 @@ void main() {
       /// Mockにデータをセットする
       when(mockGithubApiRepository.fetchUsers(since: 0, perPage: 20))
           .thenAnswer((_) async {
-        return List.generate(20, (index) {
-          final id = index;
-          return User(
-            login: 'User $id',
-            id: id,
-            url: 'https://example/$id',
-          );
-        });
-      });
+            return List.generate(20, (index) {
+              final id = index;
+              return User(
+                login: 'User $id',
+                id: id,
+                url: 'https://example/$id',
+              );
+            });
+          });
       when(mockGithubApiRepository.fetchUsers(since: 19, perPage: 20))
           .thenAnswer((_) async {
-        return List.generate(20, (index) {
-          final id = index + 20;
-          return User(
-            login: 'User $id',
-            id: id,
-            url: 'https://example/$id',
-          );
-        });
-      }); // ページング取得用にセット
+            return List.generate(20, (index) {
+              final id = index + 20;
+              return User(
+                login: 'User $id',
+                id: id,
+                url: 'https://example/$id',
+              );
+            });
+          }); // ページング取得用にセット
 
       /// Widgetを構築
       await tester.pumpWidget(

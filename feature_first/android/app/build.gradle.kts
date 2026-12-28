@@ -46,8 +46,10 @@ tasks.register<Copy>("selectGoogleServicesJson") {
     into("./")
 }
 
-tasks.whenTaskAdded {
-    dependsOn("selectGoogleServicesJson")
+tasks.configureEach {
+    if (name != "selectGoogleServicesJson") {
+        dependsOn("selectGoogleServicesJson")
+    }
 }
 
 // アイコン切り替えは設定してません

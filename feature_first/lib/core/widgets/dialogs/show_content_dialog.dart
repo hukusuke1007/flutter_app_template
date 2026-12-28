@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/context_extension.dart';
 
@@ -23,8 +23,8 @@ Future<T?> showContentDialog<T>({
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16)
                 .copyWith(
-              top: 16,
-            ),
+                  top: 16,
+                ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

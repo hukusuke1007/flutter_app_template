@@ -14,30 +14,27 @@ class FirebaseHelper {
     int port = 8080,
     bool persistenceEnabled = false,
     bool sslEnabled = false,
-  }) =>
-      Settings(
-        persistenceEnabled: persistenceEnabled,
-        host: '${Platform.isAndroid ? '10.0.2.2' : 'localhost'}:$port',
-        sslEnabled: sslEnabled,
-      );
+  }) => Settings(
+    persistenceEnabled: persistenceEnabled,
+    host: '${Platform.isAndroid ? '10.0.2.2' : 'localhost'}:$port',
+    sslEnabled: sslEnabled,
+  );
 
   /// FirebaseStorageのエミュレータ設定
   static Future<void> configureStorageEmulator({
     int port = 9199,
-  }) =>
-      FirebaseStorage.instance.useStorageEmulator(
-        Platform.isAndroid ? '10.0.2.2' : 'localhost',
-        port,
-      );
+  }) => FirebaseStorage.instance.useStorageEmulator(
+    Platform.isAndroid ? '10.0.2.2' : 'localhost',
+    port,
+  );
 
   /// FirebaseAuthのエミュレータ設定
   static Future<void> configureAuthEmulator({
     int port = 9099,
-  }) =>
-      FirebaseAuth.instance.useAuthEmulator(
-        Platform.isAndroid ? '10.0.2.2' : 'localhost',
-        port,
-      );
+  }) => FirebaseAuth.instance.useAuthEmulator(
+    Platform.isAndroid ? '10.0.2.2' : 'localhost',
+    port,
+  );
 
   /// Firebaseのエミュレータ設定
   static Future<void> configureEmulator({
@@ -45,8 +42,9 @@ class FirebaseHelper {
     int storagePort = 9099,
     int authPort = 9099,
   }) async {
-    FirebaseFirestore.instance.settings =
-        getEmulatorSettings(port: firestorePort);
+    FirebaseFirestore.instance.settings = getEmulatorSettings(
+      port: firestorePort,
+    );
     await Future.wait([
       configureStorageEmulator(port: storagePort),
       configureAuthEmulator(port: authPort),

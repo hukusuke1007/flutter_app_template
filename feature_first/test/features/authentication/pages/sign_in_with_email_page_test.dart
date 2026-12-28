@@ -1,12 +1,12 @@
 // ignore_for_file: scoped_providers_should_specify_dependencies
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_app_template/core/repositories/firebase_auth/auth_error_code.dart';
 import 'package:flutter_app_template/core/repositories/firebase_auth/firebase_auth_repository.dart';
 import 'package:flutter_app_template/core/utils/logger.dart';
 import 'package:flutter_app_template/features/authentication/pages/sign_in_with_email_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 

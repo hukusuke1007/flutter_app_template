@@ -29,16 +29,21 @@ $PostCopyWith<Post> get copyWith => _$PostCopyWithImpl<Post>(this as Post, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Post&&(identical(other.postId, postId) || other.postId == postId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.text, text) || other.text == text)&&(identical(other.likeCount, likeCount) || other.likeCount == likeCount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  final _this = this as Post;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Post&&(identical(other.postId, _this.postId) || other.postId == _this.postId)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.likeCount, _this.likeCount) || other.likeCount == _this.likeCount)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,postId,userId,text,likeCount,createdAt,updatedAt);
+int get hashCode {
+  final _this = this as Post;
+  return Object.hash(runtimeType,_this.postId,_this.userId,_this.text,_this.likeCount,_this.createdAt,_this.updatedAt);
+}
 
 @override
 String toString() {
-  return 'Post(postId: $postId, userId: $userId, text: $text, likeCount: $likeCount, createdAt: $createdAt, updatedAt: $updatedAt)';
+  final _this = this as Post;
+  return 'Post(postId: ${_this.postId}, userId: ${_this.userId}, text: ${_this.text}, likeCount: ${_this.likeCount}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -232,16 +237,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Post&&(identical(other.postId, postId) || other.postId == postId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.text, text) || other.text == text)&&(identical(other.likeCount, likeCount) || other.likeCount == likeCount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Post&&(identical(other.postId, postId) || other.postId == postId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.text, text) || other.text == text)&&(identical(other.likeCount, likeCount) || other.likeCount == likeCount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,postId,userId,text,likeCount,createdAt,updatedAt);
+int get hashCode {
+    return Object.hash(runtimeType,postId,userId,text,likeCount,createdAt,updatedAt);
+}
 
 @override
 String toString() {
-  return 'Post(postId: $postId, userId: $userId, text: $text, likeCount: $likeCount, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'Post(postId: $postId, userId: $userId, text: $text, likeCount: $likeCount, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 

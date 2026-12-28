@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:dismissible_page/dismissible_page.dart';
 import 'package:extended_image/extended_image.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../use_cases/images/save_image_to_media_folder.dart';
 import 'image_viewer_header.dart';
@@ -50,12 +50,11 @@ class ImageViewer extends HookConsumerWidget {
 
   bool get isAsset => urls.isEmpty && files.isEmpty && assetNames.isNotEmpty;
 
-  int get count =>
-      files.isNotEmpty
-          ? files.length
-          : assetNames.isNotEmpty
-          ? assetNames.length
-          : urls.length;
+  int get count => files.isNotEmpty
+      ? files.length
+      : assetNames.isNotEmpty
+      ? assetNames.length
+      : urls.length;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -143,11 +142,10 @@ class ImageViewer extends HookConsumerWidget {
                   final index = selectedIndex.value;
                   final imageBytes = await Future(() async {
                     if (isUrl) {
-                      final data =
-                          await ExtendedNetworkImageProvider(
-                            urls[index],
-                            cache: true,
-                          ).getNetworkImageData();
+                      final data = await ExtendedNetworkImageProvider(
+                        urls[index],
+                        cache: true,
+                      ).getNetworkImageData();
                       return data;
                     } else if (isAsset) {
                       return ExtendedAssetImageProvider(

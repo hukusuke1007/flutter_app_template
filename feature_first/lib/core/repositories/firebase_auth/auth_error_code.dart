@@ -49,6 +49,6 @@ enum AuthErrorCode {
   /// メールアドレスに対応するユーザーが存在しない
   userNotFound('user-not-found');
 
-  const AuthErrorCode(this.value);
+  AuthErrorCode(this.value);
   final String value;
 }

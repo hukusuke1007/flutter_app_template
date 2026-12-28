@@ -3,7 +3,7 @@ enum RemoteConfigKey {
   androidAppVersion(key: 'android_app_version'),
   ;
 
-  const RemoteConfigKey({
+  RemoteConfigKey({
     required this.key,
   });
 

@@ -1,6 +1,6 @@
 # Automatic code generation.
 run_build_runner:
-	dart run build_runner build --delete-conflicting-outputs
+	dart run build_runner build
 
 # Monitor and automatically generate code.
 watch_build_runner:

@@ -20,7 +20,9 @@ class FirestoreCounter extends _$FirestoreCounter {
     if (userId == null) {
       throw AppException(title: 'ログインしてください');
     }
-    final doc = await ref.watch(documentRepositoryProvider).fetch<Counter>(
+    final doc = await ref
+        .watch(documentRepositoryProvider)
+        .fetch<Counter>(
           Counter.docPath(userId),
           decode: Counter.fromJson,
         );
@@ -37,12 +39,15 @@ class FirestoreCounter extends _$FirestoreCounter {
         throw AppException(title: 'ログインしてください');
       }
       final prevCount = state.value?.count ?? 0;
-      final data = state.value?.copyWith(
+      final data =
+          state.value?.copyWith(
             count: prevCount + incrementCount,
           ) ??
           Counter(count: incrementCount);
 
-      await ref.read(documentRepositoryProvider).save(
+      await ref
+          .read(documentRepositoryProvider)
+          .save(
             Counter.docPath(userId),
             data: data.toDoc,
           );
