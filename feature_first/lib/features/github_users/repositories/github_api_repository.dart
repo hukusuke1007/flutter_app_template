@@ -13,11 +13,11 @@ part 'github_api_repository.g.dart';
 
 @Riverpod(keepAlive: true)
 GithubApiRepository githubApiRepository(Ref ref) {
-  return GithubApiRepository(ref);
+  return GithubApiRepository(ref.watch(githubApiClientProvider));
 }
 
 class GithubApiRepository {
-  GithubApiRepository(Ref ref) : _client = ref.read(githubApiClientProvider);
+  GithubApiRepository(this._client);
 
   final GithubApiClient _client;
 

@@ -5,8 +5,12 @@ void showIndicator(BuildContext context) => showGeneralDialog(
   transitionDuration: const Duration(milliseconds: 300),
   barrierColor: Colors.black.withValues(alpha: 0.5),
   pageBuilder: (context, animation, secondaryAnimation) {
-    return const Center(
-      child: CircularProgressIndicator(),
+    // 戻る操作でインジケータだけが閉じると、dismissIndicatorが元の画面を閉じてしまうため無効にする
+    return const PopScope(
+      canPop: false,
+      child: Center(
+        child: CircularProgressIndicator(),
+      ),
     );
   },
 );

@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/entities/developer/developer.dart';
 import '../../../core/entities/post/post.dart';
+import '../../../core/exceptions/app_exception.dart';
 import '../../../core/repositories/firebase_auth/firebase_auth_repository.dart';
 import '../../../core/repositories/firestore/document.dart';
 import '../../../core/repositories/firestore/document_repository.dart';
@@ -45,24 +46,22 @@ class PostController extends _$PostController {
     /**
      * タイムラインになければドキュメントから取得する
      */
+    final documentRepository = ref.watch(documentRepositoryProvider);
+
     /// ローカルキャッシュから取得して即時反映
-    final cache = await ref
-        .watch(documentRepositoryProvider)
-        .fetchCacheOnly(
-          Developer.postDocPath(userId: posterId, docId: postId),
-          decode: Post.fromJson,
-        );
+    final cache = await documentRepository.fetchCacheOnly(
+      Developer.postDocPath(userId: posterId, docId: postId),
+      decode: Post.fromJson,
+    );
     if (cache.exists) {
       state = AsyncData(cache.entity);
     }
 
     /// サーバーから取得して最新情報を反映
-    final data = await ref
-        .watch(documentRepositoryProvider)
-        .fetch(
-          Developer.postDocPath(userId: posterId, docId: postId),
-          decode: Post.fromJson,
-        );
+    final data = await documentRepository.fetch(
+      Developer.postDocPath(userId: posterId, docId: postId),
+      decode: Post.fromJson,
+    );
     return data.entity;
   }
 
@@ -70,7 +69,7 @@ class PostController extends _$PostController {
   Future<void> onCreate({required String text}) async {
     final userId = _loggedInUserId;
     if (userId == null) {
-      return;
+      throw AppException(title: 'ログインしてください');
     }
 
     /// 保存する投稿データを設定
@@ -99,8 +98,11 @@ class PostController extends _$PostController {
     final userId = _loggedInUserId;
     final postId = this.postId;
     final newPost = (await future)?.copyWith(text: text);
-    if (userId == null || postId == null || newPost == null) {
-      return;
+    if (userId == null) {
+      throw AppException(title: 'ログインしてください');
+    }
+    if (postId == null || newPost == null) {
+      throw AppException(title: '更新できません');
     }
 
     /// サーバーにあるデータを更新
@@ -120,8 +122,11 @@ class PostController extends _$PostController {
   Future<void> onDelete() async {
     final userId = _loggedInUserId;
     final postId = this.postId;
-    if (userId == null || postId == null) {
-      return;
+    if (userId == null) {
+      throw AppException(title: 'ログインしてください');
+    }
+    if (postId == null) {
+      throw AppException(title: '削除できません');
     }
 
     /// サーバーにあるデータを削除

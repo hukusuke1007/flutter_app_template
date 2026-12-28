@@ -92,6 +92,9 @@ class PullToRefresh extends HookWidget {
       isLoadingMore.value = true;
       try {
         await Future<void>.delayed(const Duration(milliseconds: 700));
+        if (!context.mounted) {
+          return;
+        }
         await onLoadMore?.call();
         await Future<void>.delayed(const Duration(milliseconds: 300));
       } finally {
@@ -127,6 +130,9 @@ class PullToRefresh extends HookWidget {
               onRefresh: () async {
                 if (onRefresh != null) {
                   await Future<void>.delayed(const Duration(milliseconds: 500));
+                  if (!context.mounted) {
+                    return;
+                  }
                   await onRefresh!.call();
                 }
               },

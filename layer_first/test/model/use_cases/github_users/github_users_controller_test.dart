@@ -92,6 +92,23 @@ void main() {
       verify(mockRepository.fetchUsers(since: 3, perPage: 20)).called(1);
     });
 
+    test('onFetchMore should keep loaded users when it fails', () async {
+      when(
+        mockRepository.fetchUsers(since: 0, perPage: 20),
+      ).thenAnswer((_) async => List<User>.from(mockUsers));
+      when(
+        mockRepository.fetchUsers(since: 3, perPage: 20),
+      ).thenThrow(Exception('Network error'));
+
+      final sub = container.listen(githubUsersControllerProvider, (_, _) {});
+      final controller = container.read(githubUsersControllerProvider.notifier);
+      await controller.future;
+
+      await expectLater(controller.onFetchMore(), throwsException);
+      expect(sub.read().hasError, isFalse);
+      expect(sub.read().value, equals(mockUsers));
+    });
+
     test('should handle empty response', () async {
       when(
         mockRepository.fetchUsers(since: 0, perPage: 20),

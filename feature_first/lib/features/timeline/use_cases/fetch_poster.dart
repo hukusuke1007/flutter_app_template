@@ -11,24 +11,22 @@ part 'fetch_poster.g.dart';
 class FetchPoster extends _$FetchPoster {
   @override
   Future<Developer?> build(String userId) async {
+    final documentRepository = ref.watch(documentRepositoryProvider);
+
     /// キャッシュから取得して即時反映
-    final cache = await ref
-        .watch(documentRepositoryProvider)
-        .fetchCacheOnly(
-          Developer.docPath(userId),
-          decode: Developer.fromJson,
-        );
+    final cache = await documentRepository.fetchCacheOnly(
+      Developer.docPath(userId),
+      decode: Developer.fromJson,
+    );
     if (cache.exists) {
       state = AsyncData(cache.entity);
     }
 
     /// サーバーから取得して最新情報を反映
-    final data = await ref
-        .watch(documentRepositoryProvider)
-        .fetch(
-          Developer.docPath(userId),
-          decode: Developer.fromJson,
-        );
+    final data = await documentRepository.fetch(
+      Developer.docPath(userId),
+      decode: Developer.fromJson,
+    );
     if (data.exists) {
       return data.entity;
     } else {

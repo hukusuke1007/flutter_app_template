@@ -39,7 +39,7 @@ class FirebaseHelper {
   /// Firebaseのエミュレータ設定
   static Future<void> configureEmulator({
     int firestorePort = 8080,
-    int storagePort = 9099,
+    int storagePort = 9199,
     int authPort = 9099,
   }) async {
     FirebaseFirestore.instance.settings = getEmulatorSettings(

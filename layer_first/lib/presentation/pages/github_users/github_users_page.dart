@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../extensions/context_extension.dart';
+import '../../../extensions/exception_extension.dart';
 import '../../../extensions/scroll_controller_extension.dart';
 import '../../../model/use_cases/github_users/github_users_controller.dart';
 import '../../../utils/tab_tap_operation_provider.dart';
@@ -48,12 +49,26 @@ class GithubUsersPage extends HookConsumerWidget {
             controller: scrollController,
             onRefresh: () async {
               ref.invalidate(githubUsersControllerProvider);
-              await ref.read(githubUsersControllerProvider.future);
+              // 失敗した場合はgithubUsers側でエラーを表示する
+              try {
+                await ref.read(githubUsersControllerProvider.future);
+              } on Exception catch (_) {
+                return;
+              }
             },
             onLoadMore: () async {
-              await ref
-                  .read(githubUsersControllerProvider.notifier)
-                  .onFetchMore();
+              try {
+                await ref
+                    .read(githubUsersControllerProvider.notifier)
+                    .onFetchMore();
+              } on Exception catch (e) {
+                if (context.mounted) {
+                  context.showSnackBar(
+                    e.errorMessage,
+                    backgroundColor: Colors.grey,
+                  );
+                }
+              }
             },
             slivers: [
               SliverList.separated(

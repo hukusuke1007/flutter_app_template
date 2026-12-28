@@ -164,10 +164,12 @@ class ChangeEmailAddressPage extends HookConsumerWidget {
                 logger.info('invalid input data');
                 return;
               }
-              final newEmail = newEmailFormFieldKey.currentState?.value;
-              final newConfirmEmail =
-                  newConfirmEmailFormFieldKey.currentState?.value;
-              final password = passwordFormFieldKey.currentState?.value;
+              final newEmail = newEmailFormFieldKey.currentState?.value?.trim();
+              final newConfirmEmail = newConfirmEmailFormFieldKey
+                  .currentState
+                  ?.value
+                  ?.trim();
+              final password = passwordFormFieldKey.currentState?.value?.trim();
               if (newEmail == null ||
                   newConfirmEmail == null ||
                   password == null) {

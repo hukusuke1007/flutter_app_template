@@ -39,7 +39,10 @@ class CollectionPagingRepository<T extends Object> {
   }) async {
     if (fromCache != null) {
       try {
-        final cacheDocuments = await _fetch(source: Source.cache);
+        final cacheDocuments = await _fetch(
+          source: Source.cache,
+          limit: initialLimit,
+        );
         fromCache(
           cacheDocuments
               .map(

@@ -117,14 +117,16 @@ class _PagingListener<T extends Object> {
     if (_disposer != null) {
       await _disposer?.cancel();
       _disposer = null;
-      _dataController.value.clear();
     }
     var dataSource = query;
     if (limit != null) {
       dataSource = dataSource.limit(limit);
     }
+    var isInitial = true;
     _disposer = dataSource.snapshots().listen((event) {
-      final docs = _dataController.value;
+      // 通知済みのリストを変更しないように、毎回新しいリストを作成する
+      final docs = isInitial ? <Document<T>>[] : [..._dataController.value];
+      isInitial = false;
       final changes = <DocumentChangeData<T>>[];
       for (final change in event.docChanges) {
         final entity = decode(change.doc.data()!);

@@ -31,6 +31,8 @@ class StickyHeaderDelegate extends SliverPersistentHeaderDelegate {
 
   @override
   bool shouldRebuild(StickyHeaderDelegate oldDelegate) {
-    return child != oldDelegate.child;
+    return child != oldDelegate.child ||
+        height != oldDelegate.height ||
+        color != oldDelegate.color;
   }
 }

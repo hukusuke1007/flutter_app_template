@@ -25,6 +25,8 @@ class HomePage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final scrollController = useScrollController();
+    final tapGestureRecognizer = useMemoized(TapGestureRecognizer.new);
+    useEffect(() => tapGestureRecognizer.dispose, [tapGestureRecognizer]);
     final enableScreenReader =
         ref.watch(fetchEnableScreenReaderProvider).value ?? false;
     final tabTapOperation = ref.watch(tabTapOperationProviders(pageName));
@@ -119,7 +121,7 @@ class HomePage extends HookConsumerWidget {
                           fontWeight: FontWeight.bold,
                           color: Colors.blueAccent,
                         ),
-                        recognizer: TapGestureRecognizer()
+                        recognizer: tapGestureRecognizer
                           ..onTap = () {
                             debugPrint('tap');
                           },

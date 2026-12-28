@@ -19,7 +19,7 @@ Future<PhotoType?> showPhotoBottomSheet(
   String? title,
 }) async {
   Vibration.select().ignore();
-  final gContext = ref.watch(navigatorKeyProvider).currentContext!;
+  final gContext = ref.read(navigatorKeyProvider).currentContext!;
   final result = await showModalActionSheet<int>(
     context: gContext,
     title: title,

@@ -24,7 +24,10 @@ Future<void> showTel(BuildContext context, String phoneNumber) async {
       return;
     }
     _isTapped = true;
-    await launchUrl(Uri.parse('tel:$phoneNumber'));
-    _isTapped = false;
+    try {
+      await launchUrl(Uri.parse('tel:$phoneNumber'));
+    } finally {
+      _isTapped = false;
+    }
   }
 }

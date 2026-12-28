@@ -23,7 +23,7 @@ class FirestoreAggregationPage extends HookConsumerWidget {
     context.push(pagePath);
   }
 
-  static final errorProvider = Provider<Object?>((ref) {
+  static final errorProvider = Provider.autoDispose<Object?>((ref) {
     final itemsAsyncValue = ref.watch(aggregationControllerProvider);
     final countAsyncValue = ref.watch(fetchCountProvider);
     final sumAsyncValue = ref.watch(fetchSumProvider);

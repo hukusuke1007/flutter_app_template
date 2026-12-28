@@ -9,6 +9,7 @@ import '../../../core/custom_hooks/use_effect_once.dart';
 import '../../../core/extensions/context_extension.dart';
 import '../../../core/extensions/exception_extension.dart';
 import '../../../core/extensions/scroll_controller_extension.dart';
+import '../../../core/utils/logger.dart';
 import '../../../core/utils/tab_tap_operation_provider.dart';
 import '../../../core/widgets/pull_to_refresh/pull_to_refresh.dart';
 import '../use_cases/memo_controller.dart';
@@ -56,6 +57,12 @@ class MemoPage extends HookConsumerWidget {
             controller: scrollController,
             onRefresh: () async {
               ref.invalidate(memoControllerProvider);
+              // 失敗した場合はasyncValue側でエラーを表示する
+              try {
+                await ref.read(memoControllerProvider.future);
+              } on Exception catch (e) {
+                logger.shout(e);
+              }
             },
             onLoadMore: () async {
               try {

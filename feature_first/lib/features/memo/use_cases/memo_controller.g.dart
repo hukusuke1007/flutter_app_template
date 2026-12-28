@@ -124,7 +124,7 @@ final class MemoControllerProvider
   MemoController create() => MemoController();
 }
 
-String _$memoControllerHash() => r'73fe90b8abd448ef0e3ac42179174e959b493535';
+String _$memoControllerHash() => r'f9e997fadf18d795440a9655b5e6fd84f9cee94e';
 
 abstract class _$MemoController extends $AsyncNotifier<List<Memo>> {
   FutureOr<List<Memo>> build();

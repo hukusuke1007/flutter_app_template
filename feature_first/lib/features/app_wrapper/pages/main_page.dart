@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -35,9 +36,9 @@ class MainPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final widgetsState =
-        useState<List<(GlobalKey<NavigatorState>, String, Widget)>>(
-          [
+    final widgets =
+        useMemoized<List<(GlobalKey<NavigatorState>, String, Widget)>>(
+          () => [
             (
               GlobalKey<NavigatorState>(),
               HomePage.pageName,
@@ -60,7 +61,6 @@ class MainPage extends HookConsumerWidget {
             ),
           ],
         );
-    final widgets = widgetsState.value;
 
     final selectedTabIndexState = useState(0);
     final selectedTabIndex = selectedTabIndexState.value;
@@ -71,10 +71,14 @@ class MainPage extends HookConsumerWidget {
         if (didPop) {
           return;
         }
-        final keyTab = widgetsState.value[selectedTabIndex].$1;
-        if (keyTab.currentState != null && keyTab.currentState!.canPop()) {
-          await keyTab.currentState!.maybePop();
+        final navigator = widgets[selectedTabIndex].$1.currentState;
+        if (navigator != null && navigator.canPop()) {
+          await navigator.maybePop();
+          return;
         }
+
+        /// タブの最初の画面で戻る操作をした場合は、アプリを閉じる
+        await SystemNavigator.pop();
       },
       child: Scaffold(
         resizeToAvoidBottomInset: false,

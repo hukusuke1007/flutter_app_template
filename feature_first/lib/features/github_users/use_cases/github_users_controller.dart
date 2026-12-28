@@ -35,18 +35,17 @@ class GithubUsersController extends _$GithubUsersController {
   }
 
   /// ページング取得（リストの最下部到達時に使用する）
+  ///
+  /// 失敗しても取得済みのリストを表示し続けられるように、stateは更新せず例外を投げる
   Future<void> onFetchMore() async {
-    final result = await AsyncValue.guard(() async {
-      final data = await ref
-          .read(githubApiRepositoryProvider)
-          .fetchUsers(since: _lastUserId, perPage: _pageCount);
-      if (data.isNotEmpty) {
-        _lastUserId = data.last.id;
-      }
-      final previousState = await future;
-      return [...previousState, ...data];
-    });
-
-    state = result;
+    final data = await ref
+        .read(githubApiRepositoryProvider)
+        .fetchUsers(since: _lastUserId, perPage: _pageCount);
+    if (!ref.mounted || data.isEmpty) {
+      return;
+    }
+    final previousState = await future;
+    _lastUserId = data.last.id;
+    state = AsyncData([...previousState, ...data]);
   }
 }

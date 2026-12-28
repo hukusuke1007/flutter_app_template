@@ -33,7 +33,7 @@ final class FirestoreCounterProvider
   FirestoreCounter create() => FirestoreCounter();
 }
 
-String _$firestoreCounterHash() => r'7d4c20fea67498d90a0558ddbbd6e749ce82ecde';
+String _$firestoreCounterHash() => r'811340e6a741ad117aa31546da4f9f4331e05029';
 
 abstract class _$FirestoreCounter extends $AsyncNotifier<Counter?> {
   FutureOr<Counter?> build();

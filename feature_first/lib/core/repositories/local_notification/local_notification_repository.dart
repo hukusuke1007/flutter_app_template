@@ -27,8 +27,8 @@ class LocalNotificationRepository {
     );
     final initializationSettingsIOS = DarwinInitializationSettings(
       requestAlertPermission: requestAlertPermission,
-      requestBadgePermission: requestSoundPermission,
-      requestSoundPermission: requestBadgePermission,
+      requestBadgePermission: requestBadgePermission,
+      requestSoundPermission: requestSoundPermission,
     );
     final initializationSettings = InitializationSettings(
       android: initializationSettingsAndroid,
@@ -56,11 +56,18 @@ class LocalNotificationRepository {
     bool alert = true,
     bool badge = true,
   }) async {
-    final impl = _flutterLocalNotificationsPlugin
+    final android = _flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    if (android != null) {
+      return await android.requestNotificationsPermission() ?? false;
+    }
+    final ios = _flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
           IOSFlutterLocalNotificationsPlugin
-        >()!;
-    final result = await impl.requestPermissions(
+        >();
+    final result = await ios?.requestPermissions(
       sound: sound,
       alert: alert,
       badge: badge,

@@ -32,6 +32,7 @@ class RequestAlbumPermission {
         return await Permission.photos.request();
       }
     });
-    return status.isGranted;
+    // 一部の写真のみ許可された場合も、選択と保存はできる
+    return status.isGranted || status.isLimited;
   }
 }

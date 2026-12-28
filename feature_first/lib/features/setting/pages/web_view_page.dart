@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:collection/collection.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:go_router/go_router.dart';
@@ -27,6 +28,13 @@ class WebViewArgs extends Equatable {
   @override
   List<Object?> get props => [url, title];
 }
+
+/// WebView内で開くURLスキーム
+const _webViewSchemes = {'https', 'http', 'about'};
+
+/// 外部アプリで開くURLスキーム。
+/// Webページから任意のアプリを起動されないように、必要なものだけを追加する
+const _externalAppSchemes = {'tel', 'mailto', 'sms'};
 
 class WebViewPage extends HookConsumerWidget {
   const WebViewPage({
@@ -81,8 +89,8 @@ class WebViewPage extends HookConsumerWidget {
     final progress = progressState.value;
     final webViewController = useState<InAppWebViewController?>(null);
 
-    final pullToRefreshController = useState(
-      PullToRefreshController(
+    final pullToRefreshController = useMemoized(
+      () => PullToRefreshController(
         settings: PullToRefreshSettings(
           color: Colors.blue,
         ),
@@ -187,15 +195,17 @@ class WebViewPage extends HookConsumerWidget {
                       displayZoomControls: true,
                       useShouldOverrideUrlLoading: true,
                     ),
-                    pullToRefreshController: pullToRefreshController.value,
+                    pullToRefreshController: pullToRefreshController,
                     onWebViewCreated: (controller) {
                       webViewController.value = controller;
                     },
+                    // 表示中のWebページにカメラやマイク等を使わせないため拒否する。
+                    // 必要な場合は、request.originが信頼できるサイトか確認してから許可する
                     onPermissionRequest: (controller, request) =>
                         Future.syncValue(
                           PermissionResponse(
                             resources: request.resources,
-                            action: PermissionResponseAction.GRANT,
+                            action: PermissionResponseAction.DENY,
                           ),
                         ),
                     onProgressChanged: (controller, value) {
@@ -208,39 +218,37 @@ class WebViewPage extends HookConsumerWidget {
                     },
                     shouldOverrideUrlLoading:
                         (controller, navigationAction) async {
-                          // https://github.com/pichillilorenzo/flutter_inappwebview/blob/master/flutter_inappwebview/example/lib/in_app_webiew_example.screen.dart#L141
                           final uri = navigationAction.request.url;
-                          if (uri != null) {
-                            if (![
-                              'http',
-                              'https',
-                              'file',
-                              'chrome',
-                              'data',
-                              'javascript',
-                              'about',
-                            ].contains(uri.scheme)) {
-                              if (await canLaunchUrl(uri)) {
-                                await launchUrl(uri);
-
-                                return NavigationActionPolicy.CANCEL;
-                              }
+                          if (_webViewSchemes.contains(uri?.scheme)) {
+                            return NavigationActionPolicy.ALLOW;
+                          }
+                          if (uri != null &&
+                              navigationAction.isForMainFrame &&
+                              _externalAppSchemes.contains(uri.scheme)) {
+                            try {
+                              await launchUrl(uri);
+                            } on PlatformException catch (e) {
+                              logger.shout(e);
                             }
                           }
-
-                          return NavigationActionPolicy.ALLOW;
+                          return NavigationActionPolicy.CANCEL;
                         },
                     onLoadStart: (_, url) {
+                      if (!context.mounted) {
+                        return;
+                      }
                       urlState.value = url?.toString() ?? '';
                     },
                     onLoadStop: (controller, _) async {
                       if (!context.mounted) {
                         return;
                       }
-                      titleState.value =
-                          (await webViewController.value?.getTitle()) ?? '';
-
-                      await pullToRefreshController.value.endRefreshing();
+                      final title = await controller.getTitle();
+                      if (!context.mounted) {
+                        return;
+                      }
+                      titleState.value = title ?? '';
+                      await pullToRefreshController.endRefreshing();
                     },
                   ),
                 ),

@@ -75,6 +75,9 @@ class MemoController extends _$MemoController {
     }
 
     final data = await repository.fetchMore();
+    if (!ref.mounted) {
+      return;
+    }
     final previousState = await future;
     if (data.isNotEmpty) {
       state = AsyncData([

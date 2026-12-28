@@ -6,7 +6,9 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/custom_hooks/use_effect_once.dart';
 import '../../../core/extensions/context_extension.dart';
+import '../../../core/extensions/exception_extension.dart';
 import '../../../core/extensions/scroll_controller_extension.dart';
+import '../../../core/utils/logger.dart';
 import '../../../core/utils/tab_tap_operation_provider.dart';
 import '../../../core/widgets/images/thumbnail.dart';
 import '../../../core/widgets/pull_to_refresh/pull_to_refresh.dart';
@@ -51,11 +53,26 @@ class GithubUsersPage extends HookConsumerWidget {
             controller: scrollController,
             onRefresh: () async {
               ref.invalidate(githubUsersControllerProvider);
+              // 失敗した場合はasyncValue側でエラーを表示する
+              try {
+                await ref.read(githubUsersControllerProvider.future);
+              } on Exception catch (e) {
+                logger.shout(e);
+              }
             },
             onLoadMore: () async {
-              await ref
-                  .read(githubUsersControllerProvider.notifier)
-                  .onFetchMore();
+              try {
+                await ref
+                    .read(githubUsersControllerProvider.notifier)
+                    .onFetchMore();
+              } on Exception catch (e) {
+                if (context.mounted) {
+                  context.showSnackBar(
+                    e.errorMessage,
+                    backgroundColor: Colors.grey,
+                  );
+                }
+              }
             },
             slivers: [
               SliverList(

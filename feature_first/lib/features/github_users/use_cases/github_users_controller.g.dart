@@ -37,7 +37,7 @@ final class GithubUsersControllerProvider
 }
 
 String _$githubUsersControllerHash() =>
-    r'd7834fef3e8b2660af6c3e31940707fa4e1804b1';
+    r'405a7a123b978cf4c78dd2eb5b36976afefcf724';
 
 /// GithubのユーザーリストをAsyncNotifierで管理する
 

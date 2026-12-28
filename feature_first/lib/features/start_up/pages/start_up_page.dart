@@ -1,12 +1,9 @@
-import 'dart:async';
-
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:page_transition/page_transition.dart';
 
-import '../../../core/custom_hooks/use_effect_once.dart';
 import '../../../core/extensions/context_extension.dart';
 import '../../../core/utils/logger.dart';
 import '../../../core/widgets/texts/error_text.dart';
@@ -43,18 +40,16 @@ class StartUpPage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final asyncValue = ref.watch(startUpProvider);
 
-    useEffectOnce(() {
-      Future.microtask(() async {
-        final result = await ref.read(startUpProvider.future);
-        if (result == StartUpResultType.forcedVersionUpgrade) {
-          // TODO(shohei): 強制バージョンアップのダイアログ出したりする
-          return;
-        }
-        if (context.mounted) {
-          MainPage.go(context);
-        }
-      });
-      return null;
+    /// リトライで成功した場合も遷移できるように、状態の変化を監視する
+    ref.listen(startUpProvider, (_, next) {
+      if (next.isLoading || next.hasError) {
+        return;
+      }
+      if (next.value == StartUpResultType.forcedVersionUpgrade) {
+        // TODO(shohei): 強制バージョンアップのダイアログ出したりする
+        return;
+      }
+      MainPage.go(context);
     });
 
     return Scaffold(
