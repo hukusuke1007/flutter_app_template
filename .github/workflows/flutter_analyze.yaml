@@ -1,6 +1,11 @@
 name: flutter_analyze
 
 on:
+  # README のバッジに main の結果を表示するため、マージ後の main でも実行する
+  push:
+    branches:
+      - main
+
   pull_request:
     branches:
       - main

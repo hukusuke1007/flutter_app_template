@@ -1,5 +1,8 @@
 # flutter_app_template
 
+[![CI](https://github.com/hukusuke1007/flutter_app_template/actions/workflows/flutter_analyze.yaml/badge.svg?branch=main)](https://github.com/hukusuke1007/flutter_app_template/actions/workflows/flutter_analyze.yaml?query=branch%3Amain)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/hukusuke1007/flutter_app_template/blob/main/feature_first/LICENSE)
+
 <a href="https://neverjp.com#gh-light-mode-only"><img width="40%" src="./logo_blk.png#gh-light-mode-only" /></a>
 
 <a href="https://neverjp.com#gh-dark-mode-only"><img width="40%" src="./logo_wht.png#gh-dark-mode-only" /></a>
