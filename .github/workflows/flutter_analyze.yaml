@@ -1,32 +1,71 @@
 name: flutter_analyze
 
+# PR では、変更したパッケージだけを確認する。
+# main では両方を確認する（バッジを正しく保ち、PR で使うキャッシュを作るため）。
 on:
-  # README のバッジに main の結果を表示するため、マージ後の main でも実行する
   push:
     branches:
       - main
-
+    paths-ignore: &docs
+      - "**.md"
+      - "**/LICENSE"
+      - "*.png"
+      - "**/doc/**"
+      - ".agents/**"
+      - ".claude/**"
+      - ".github/FUNDING.yml"
   pull_request:
     branches:
       - main
-
+    paths-ignore: *docs
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      packages: ${{ steps.filter.outputs.changes || '["feature_first", "layer_first"]' }}
+    steps:
+      - name: detect changed packages
+        if: github.event_name == 'pull_request'
+        id: filter
+        uses: dorny/paths-filter@v4
+        with:
+          filters: |
+            feature_first:
+              - "feature_first/**"
+              - ".github/workflows/flutter_analyze.yaml"
+            layer_first:
+              - "layer_first/**"
+              - ".github/workflows/flutter_analyze.yaml"
+
   lint:
+    needs: changes
+    if: needs.changes.outputs.packages != '[]'
     strategy:
       # 片方が落ちても、もう片方の結果を最後まで確認できるようにする
       fail-fast: false
       matrix:
-        package: [feature_first, layer_first]
+        package: ${{ fromJSON(needs.changes.outputs.packages) }}
         os: [ubuntu-latest]
         flutter-channel: [stable]
 
     name: flutter_analyze (${{ matrix.package }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - name: set up repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: set up flutter
         uses: subosito/flutter-action@v2
         with:
@@ -34,9 +73,6 @@ jobs:
           flutter-version-file: ${{ matrix.package }}/.fvmrc
           channel: ${{ matrix.flutter-channel }}
           cache: true
-      - name: flutter doctor
-        working-directory: ${{ matrix.package }}
-        run: flutter doctor -v
       - name: place firebase options placeholder
         working-directory: ${{ matrix.package }}
         # 実キーを含む firebase_options.dart は .gitignore されているため、
@@ -51,7 +87,7 @@ jobs:
         run: flutter pub get
       - name: flutter analyze
         working-directory: ${{ matrix.package }}
-        run: flutter analyze
+        run: flutter analyze --no-pub
       - name: flutter test
         working-directory: ${{ matrix.package }}
-        run: flutter test
+        run: flutter test --no-pub
